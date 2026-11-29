@@ -1,8 +1,12 @@
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
+import RotaProtegida from './components/RotaProtegida'
 import Catalogo from './pages/Catalogo/Catalogo'
 import DetalheJogo from './pages/Catalogo/DetalheJogo'
 import Login from './pages/Login/Login'
+import Jogos from './pages/Administracao/Jogos'
+import FormularioJogo from './pages/Administracao/FormularioJogo'
+import Plataforma from './pages/Auxiliares/Plataforma'
 import NaoEncontrada from './pages/NaoEncontrada'
 
 export default function App() {
@@ -14,6 +18,15 @@ export default function App() {
         <Route path="/" element={<Catalogo />} />
         <Route path="/jogos/:id" element={<DetalheJogo />} />
         <Route path="/login" element={<Login />} />
+
+        {/* Administração: só para o administrador */}
+        <Route path="/admin" element={<RotaProtegida somenteAdministrador />}>
+          <Route path="jogos" element={<Jogos />} />
+          <Route path="jogos/novo" element={<FormularioJogo />} />
+          <Route path="jogos/:id/editar" element={<FormularioJogo />} />
+          <Route path="plataformas" element={<Plataforma />} />
+        </Route>
+
         {/* Qualquer outro endereço */}
         <Route path="*" element={<NaoEncontrada />} />
       </Route>
