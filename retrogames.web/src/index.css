@@ -1,1 +1,498 @@
-/* Ajustes visuais complementares ao Bootstrap. */
+/* ==========================================================================
+   
+Identidade visual do RetroGames
+   
+Tema escuro "fliperama": roxo, ciano, rosa e amarelo-moeda.
+   
+O Bootstrap é a base; aqui ficam as cores, as fontes e os ajustes.
+   
+========================================================================== */
+:root,
+[data-bs-theme='dark'] {
+  
+--rg-fundo: #120d24;
+  
+--rg-superficie: #1c1636;
+  
+--rg-superficie-2: #251d47;
+  
+--rg-borda: #3a2f6b;
+  
+--rg-texto: #ece8ff;
+  
+--rg-texto-suave: #b4abdb;
+  
+--rg-roxo: #8b5cf6;
+  
+--rg-roxo-forte: #6d28d9;
+  
+--rg-ciano: #22d3ee;
+  
+--rg-rosa: #f472b6;
+  
+--rg-amarelo: #facc15;
+  
+/* Bootstrap usa estas variáveis em todos os componentes. */
+  
+--bs-body-bg: var(--rg-fundo);
+  
+--bs-body-color: var(--rg-texto);
+  
+--bs-secondary-color: var(--rg-texto-suave);
+  
+--bs-border-color: var(--rg-borda);
+  
+--bs-tertiary-bg: var(--rg-superficie);
+  
+--bs-primary: var(--rg-roxo);
+  
+--bs-primary-rgb: 139, 92, 246;
+  
+--bs-link-color: var(--rg-ciano);
+  
+--bs-link-color-rgb: 34, 211, 238;
+  
+--bs-link-hover-color: #67e8f9;
+  
+--bs-link-hover-color-rgb: 103, 232, 249;
+  
+--bs-body-font-family: 'Rubik', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  
+--bs-card-bg: var(--rg-superficie);
+}
+body {
+  
+background:
+    
+radial-gradient(circle at 10% -10%, rgba(139, 92, 246, 0.25), transparent 40%),
+    
+radial-gradient(circle at 110% 10%, rgba(34, 211, 238, 0.12), transparent 35%),
+    
+var(--rg-fundo);
+  
+background-attachment: fixed;
+}
+h1, .h1, h2.h3, h1.h3 {
+  
+font-weight: 700;
+  
+letter-spacing: 0.01em;
+}
+/* ---------- Acessibilidade: foco sempre visível ao navegar pelo teclado ---------- */
+:focus-visible,
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.nav-link:focus-visible {
+  
+outline: 3px solid var(--rg-ciano) !important;
+  
+outline-offset: 2px;
+  
+box-shadow: none;
+}
+.pular-conteudo {
+  
+position: absolute;
+  
+top: 0.5rem;
+  
+left: 0.5rem;
+  
+z-index: 2000;
+  
+padding: 0.5rem 1rem;
+  
+background: var(--rg-amarelo);
+  
+color: #1a1300;
+  
+border-radius: 0.5rem;
+}
+/* ---------- Logotipo ---------- */
+.logo-texto {
+  
+font-family: 'Press Start 2P', monospace;
+  
+font-size: 0.95rem;
+  
+color: var(--rg-texto);
+  
+text-shadow: 2px 2px 0 var(--rg-roxo-forte);
+}
+.logo-destaque {
+  
+color: var(--rg-ciano);
+}
+/* ---------- Barra do topo e rodapé ---------- */
+.barra-topo {
+  
+background: rgba(18, 13, 36, 0.92);
+  
+backdrop-filter: blur(8px);
+  
+border-bottom: 2px solid var(--rg-roxo-forte);
+  
+--bs-navbar-color: var(--rg-texto-suave);
+  
+--bs-navbar-hover-color: #fff;
+  
+--bs-navbar-active-color: #fff;
+}
+.barra-topo .nav-link {
+  
+padding-top: 0.75rem;
+  
+padding-bottom: 0.75rem;   /* área de toque confortável */
+}
+.barra-topo .nav-link.active {
+  
+color: var(--rg-ciano);
+  
+font-weight: 500;
+}
+.btn-carrinho {
+  
+color: var(--rg-texto);
+  
+border: 1px solid var(--rg-borda);
+  
+border-radius: 999px;
+  
+padding: 0.45rem 0.9rem;
+}
+.btn-carrinho:hover,
+.btn-carrinho.active {
+  
+color: #fff;
+  
+border-color: var(--rg-ciano);
+}
+.contador {
+  
+background: var(--rg-amarelo);
+  
+color: #1a1300;
+}
+.rodape {
+  
+border-top: 2px solid var(--rg-roxo-forte);
+  
+background: #0d0a1b;
+  
+color: var(--rg-texto-suave);
+}
+.rodape .logo-texto {
+  
+font-size: 0.7rem;
+}
+/* ---------- Botões: o principal é sempre roxo; excluir é sempre vermelho ---------- */
+.btn-primary {
+  
+--bs-btn-bg: var(--rg-roxo-forte);
+  
+--bs-btn-border-color: var(--rg-roxo-forte);
+  
+--bs-btn-hover-bg: #7c3aed;
+  
+--bs-btn-hover-border-color: #7c3aed;
+  
+--bs-btn-active-bg: #5b21b6;
+  
+--bs-btn-active-border-color: #5b21b6;
+  
+--bs-btn-disabled-bg: #4c1d95;
+  
+--bs-btn-disabled-border-color: #4c1d95;
+  
+font-weight: 500;
+  
+box-shadow: 0 4px 0 #3b0f80;   /* "botão de fliperama" */
+}
+.btn-primary:active {
+  
+transform: translateY(2px);
+  
+box-shadow: 0 2px 0 #3b0f80;
+}
+.btn-outline-primary {
+  
+--bs-btn-color: #c4b5fd;
+  
+--bs-btn-border-color: var(--rg-roxo);
+  
+--bs-btn-hover-bg: var(--rg-roxo-forte);
+  
+--bs-btn-hover-border-color: var(--rg-roxo-forte);
+  
+--bs-btn-hover-color: #fff;
+  
+--bs-btn-active-bg: #5b21b6;
+}
+.btn {
+  
+min-height: 2.5rem;
+}
+.btn-sm {
+  
+min-height: 2.25rem;
+}
+/* ---------- Cartões e painéis ---------- */
+.painel,
+.card {
+  
+background: var(--rg-superficie);
+  
+border: 1px solid var(--rg-borda);
+  
+border-radius: 1rem;
+}
+.card-header,
+.card-footer {
+  
+background: var(--rg-superficie-2);
+  
+border-color: var(--rg-borda);
+}
+.card-jogo {
+  
+overflow: hidden;
+  
+transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.card-jogo:hover {
+  
+transform: translateY(-4px);
+  
+border-color: var(--rg-roxo);
+  
+box-shadow: 0 10px 25px rgba(139, 92, 246, 0.25);
+}
+.preco {
+  
+color: var(--rg-amarelo);
+}
+.badge-genero {
+  
+background: rgba(34, 211, 238, 0.15);
+  
+color: #a5f3fc;
+  
+font-weight: 500;
+}
+.badge-condicao {
+  
+background: rgba(244, 114, 182, 0.15);
+  
+color: #fbcfe8;
+  
+font-weight: 500;
+}
+/* ---------- Capa ilustrada do jogo ---------- */
+.capa-jogo {
+  
+position: relative;
+  
+aspect-ratio: 4 / 3;
+  
+width: 100%;
+  
+border-radius: 0.75rem;
+  
+display: flex;
+  
+flex-direction: column;
+  
+align-items: center;
+  
+justify-content: center;
+  
+gap: 0.5rem;
+  
+overflow: hidden;
+  
+background:
+    
+repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 4px),
+    
+linear-gradient(135deg, var(--capa-cor1), var(--capa-cor2));
+}
+.card-jogo .capa-jogo {
+  
+border-radius: 0;
+}
+.capa-iniciais {
+  
+font-family: 'Press Start 2P', monospace;
+  
+font-size: clamp(1.5rem, 5vw, 2.5rem);
+  
+color: #fff;
+  
+text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+.capa-plataforma {
+  
+font-size: 0.75rem;
+  
+text-transform: uppercase;
+  
+letter-spacing: 0.15em;
+  
+color: rgba(255, 255, 255, 0.9);
+  
+background: rgba(0, 0, 0, 0.3);
+  
+padding: 0.2rem 0.6rem;
+  
+border-radius: 999px;
+}
+.capa-pequena {
+  
+width: 72px;
+  
+min-width: 72px;
+  
+aspect-ratio: 1;
+}
+.capa-pequena .capa-iniciais {
+  
+font-size: 1rem;
+}
+/* ---------- Formulários e tabelas ---------- */
+.form-control,
+.form-select {
+  
+background-color: var(--rg-superficie-2);
+  
+border-color: var(--rg-borda);
+  
+color: var(--rg-texto);
+  
+min-height: 2.75rem;
+}
+.form-control::placeholder {
+  
+color: #8f86b8;
+}
+.form-control:focus,
+.form-select:focus {
+  
+background-color: var(--rg-superficie-2);
+  
+border-color: var(--rg-ciano);
+  
+color: var(--rg-texto);
+  
+box-shadow: 0 0 0 0.2rem rgba(34, 211, 238, 0.25);
+}
+.form-text {
+  
+color: var(--rg-texto-suave);
+}
+.table {
+  
+--bs-table-bg: transparent;
+  
+--bs-table-hover-bg: rgba(139, 92, 246, 0.12);
+  
+--bs-table-active-bg: rgba(139, 92, 246, 0.2);
+}
+.dropdown-menu {
+  
+--bs-dropdown-bg: var(--rg-superficie-2);
+  
+--bs-dropdown-border-color: var(--rg-borda);
+  
+--bs-dropdown-link-active-bg: var(--rg-roxo-forte);
+}
+.page-link {
+  
+--bs-pagination-bg: var(--rg-superficie);
+  
+--bs-pagination-border-color: var(--rg-borda);
+  
+--bs-pagination-active-bg: var(--rg-roxo-forte);
+  
+--bs-pagination-active-border-color: var(--rg-roxo-forte);
+  
+--bs-pagination-color: var(--rg-texto);
+}
+.resumo-pedido {
+  
+position: sticky;
+  
+top: 5.5rem;
+}
+/* ---------- Estados: carregando, vazio e erro ---------- */
+.estado-vazio {
+  
+border: 2px dashed var(--rg-borda);
+  
+border-radius: 1rem;
+  
+padding: 3rem 1rem;
+  
+background: rgba(28, 22, 54, 0.6);
+}
+.estado-vazio-icone {
+  
+font-family: 'Press Start 2P', monospace;
+  
+font-size: 1.5rem;
+  
+color: var(--rg-roxo);
+  
+display: block;
+  
+margin-bottom: 1rem;
+}
+.carregando {
+  
+color: var(--rg-texto-suave);
+}
+.carregando .spinner-border {
+  
+color: var(--rg-ciano);
+}
+/* ---------- Faixa de boas-vindas do catálogo ---------- */
+.vitrine {
+  
+border-radius: 1.25rem;
+  
+padding: 2rem 1.5rem;
+  
+background:
+    
+repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.15) 0 2px, transparent 2px 4px),
+    
+linear-gradient(120deg, #3b0f80, #6d28d9 45%, #0e7490);
+  
+border: 1px solid var(--rg-roxo);
+}
+.vitrine h1 {
+  
+font-family: 'Press Start 2P', monospace;
+  
+font-size: clamp(1rem, 3.5vw, 1.6rem);
+  
+line-height: 1.5;
+  
+text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+}
+@media (prefers-reduced-motion: reduce) {
+  
+.card-jogo,
+  
+.card-jogo:hover {
+    
+transition: none;
+    
+transform: none;
+  
+}
+}
+.estoque-ok {
+  
+color: #4ade80;
+}

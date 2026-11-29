@@ -6,13 +6,24 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 import './index.css'
 import App from './App.jsx'
 import AutenticacaoProvider from './contexts/AutenticacaoProvider'
-
+import CarrinhoProvider from './contexts/CarrinhoProvider'
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <BrowserRouter>
-      <AutenticacaoProvider>
-        <App />
-      </AutenticacaoProvider>
-    </BrowserRouter>
-  </StrictMode>,
+  
+<StrictMode>
+    
+<BrowserRouter>
+      
+<AutenticacaoProvider>
+        
+<CarrinhoProvider>
+          
+<App />
+        
+</CarrinhoProvider>
+      
+</AutenticacaoProvider>
+    
+</BrowserRouter>
+  
+</StrictMode>,
 )
